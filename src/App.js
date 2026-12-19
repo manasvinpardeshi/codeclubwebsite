@@ -3,11 +3,11 @@ import NavBar from './components/NavBar';
 import Homepage from './pages/Homepage';
 import About from './pages/About';
 import Team from './pages/Team';
-import Events from './pages/Events';
 import Resources from './pages/Resources';
+import POTW from './pages/POTW';
 import Contact from './pages/Contact';
 import Footer from './components/Footer';
-import Cursor from './components/Cursor'; 
+import Cursor from './components/Cursor';
 import Landing from './pages/Landing';
 
 function App() {
@@ -33,12 +33,12 @@ function App() {
         <About />
         <Team />
         <Resources />
+        <POTW />
         <Contact />
       </main>
       <Footer />
     </div>
   );
-  
 }
 
 export default App;
