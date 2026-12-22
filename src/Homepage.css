@@ -22,25 +22,78 @@
   overflow: hidden;
 }
 
+/* [EDIT] Hide default canvas particles bleeding through hexagon gaps */
+#homepage canvas {
+  display: none;
+}
+
+/* [EDIT] Large glowing mouse spotlight behind the honeycomb seams */
+#homepage > div > div:first-of-type {
+  background: radial-gradient(
+    240px circle at var(--mx, -9999px) var(--my, -9999px),
+    rgba(0, 255, 255, 0.95) 0%,
+    rgba(0, 255, 255, 0.45) 42%,
+    rgba(0, 255, 255, 0.12) 70%,
+    transparent 100%
+  );
+}
+
+/* [EDIT] Mild honeycomb glow centered around the "CODE TO ____" text */
+#homepage > div > div:first-of-type::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 42% 38% at 50% 50%,
+    rgba(0, 255, 255, 0.42) 0%,
+    rgba(0, 255, 255, 0.16) 45%,
+    transparent 76%
+  );
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #homepage > div > div:first-of-type::before {
+    animation: honeycomb-pulse 4s ease-in-out infinite;
+  }
+}
+
+/* [EDIT] Let mouse pass through empty sides of the centered text wrapper */
+#homepage > div > div:nth-of-type(2) {
+  pointer-events: none;
+}
+
+#homepage .hover-glow {
+  pointer-events: auto;
+}
+
 /* Hexagon Grid Styles */
 .row {
+  position: relative;
+  z-index: 1;
   display: flex;
-  margin-top: -26px; /* Adjusted for better hexagon overlap */
+  margin-top: -26px; /* [EDIT] Uniform ~2px honeycomb seam */
 }
 
 .row:first-child {
-  margin-top: 0;
+  margin-top: -26px; /* [EDIT] Avoid uneven top edge gap */
+}
+
+.row:nth-child(odd) {
+  margin-left: -50px; /* [EDIT] Cover left edge cleanly */
 }
 
 .row:nth-child(even) {
-  margin-left: 50px; /* Half of hexagon width */
+  margin-left: 0; /* [EDIT] Half-hex offset relative to odd rows */
 }
 
 .hexagon {
   position: relative;
   width: 100px;
   height: 115px; /* height = width * √3/2 */
-  margin: 0 1px;
+  margin: 0 1px; /* [EDIT] Uniform ~2px seam so center glow & mouse spotlight shine cleanly */
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   flex-shrink: 0;
 }
@@ -52,31 +105,39 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: #000000;
-  opacity: 0.9;
-  transition: all 1s ease;
+  background: #00FFFF;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hexagon::before {
+    transition: opacity 1s ease;
+  }
 }
 
 .hexagon::after {
   content: '';
   position: absolute;
-  top: 2px;
-  right: 2px;
-  bottom: 2px;
-  left: 2px;
+  inset: 0; /* [EDIT] Keep seams razor-sharp by default */
   background: #000000;
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 }
 
 .hexagon:hover::before {
   background: #00FFFF;
-  opacity: 0.7;
+  opacity: 0.85;
   transition: 0s;
 }
 
 .hexagon:hover::after {
+  inset: 2px;
   background: #000000;
-  opacity: 0.9;
+  opacity: 1;
+}
+
+@keyframes honeycomb-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 
 /* Text Styles */
@@ -130,12 +191,17 @@
     height: 92px;
   }
   
-  .row {
-    margin-top: -21px;
+  .row,
+  .row:first-child {
+    margin-top: -21px; /* [EDIT] Uniform ~2px honeycomb seam for 92px height */
   }
-  
+
+  .row:nth-child(odd) {
+    margin-left: -40px;
+  }
+
   .row:nth-child(even) {
-    margin-left: 40px;
+    margin-left: 0;
   }
 }
 
@@ -149,11 +215,16 @@
     height: 69px;
   }
   
-  .row {
-    margin-top: -16px;
+  .row,
+  .row:first-child {
+    margin-top: -15px; /* [EDIT] Uniform ~2px honeycomb seam for 69px height */
   }
-  
+
+  .row:nth-child(odd) {
+    margin-left: -30px;
+  }
+
   .row:nth-child(even) {
-    margin-left: 30px;
+    margin-left: 0;
   }
 }

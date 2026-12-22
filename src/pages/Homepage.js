@@ -246,6 +246,30 @@ const Homepage = () => {
     initHexagonGrid();
   }, []);
 
+  // [EDIT] Update CSS variables for a larger glowing honeycomb area around the mouse
+  useEffect(() => {
+    const grid = hexagonGridRef.current;
+    if (!grid) return;
+
+    const handleMove = (e) => {
+      const rect = grid.getBoundingClientRect();
+      grid.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      grid.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    };
+
+    const handleLeave = () => {
+      grid.style.setProperty("--mx", "-9999px");
+      grid.style.setProperty("--my", "-9999px");
+    };
+
+    window.addEventListener("mousemove", handleMove);
+    window.addEventListener("mouseout", handleLeave);
+    return () => {
+      window.removeEventListener("mousemove", handleMove);
+      window.removeEventListener("mouseout", handleLeave);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#0B0C10] text-white">
       {/* Home Section */}

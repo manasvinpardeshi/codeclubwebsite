@@ -25,7 +25,8 @@ const Navbar = () => {
     { id: 3, name: "Meet Our Team", to: "team" },
     { id: 4, name: "Events", to: "events" },
     { id: 5, name: "Medium Blogs", to: "resources" },
-    { id: 6, name: "Contact Us", to: "contact" },
+    { id: 6, name: "POTW", to: "potw" },
+    { id: 7, name: "Contact Us", to: "contact" },
   ];
 
   const dynamicText = [
@@ -35,7 +36,7 @@ const Navbar = () => {
     "function codeClub() { }",
     "const codeClub = () => { }",
     "print('Learn Code Innovate');",
-    "console.log('Let's code it!');",
+    "console.log(\"Let's code it!\");",
     "def code_club(): pass",
     "<!-- Code Club -->",
   ];
@@ -114,7 +115,7 @@ const Navbar = () => {
             ))}
           </div>
 
-          <ul className="hidden lg:flex lg:space-x-4">
+          <ul className="hidden lg:flex lg:space-x-3">
             {navLinks.map((link) => (
               <motion.li
                 key={link.id}
@@ -132,7 +133,7 @@ const Navbar = () => {
                   spy={true}
                   offset={-70}
                   activeClass="active-nav-link"
-                  className="text-[#C5C6C7] hover:text-[#66FCF1] cursor-pointer block w-full h-full text-center flex items-center justify-center px-4 py-2 text-sm"
+                  className="text-[#C5C6C7] hover:text-[#66FCF1] cursor-pointer block w-full h-full text-center flex items-center justify-center px-3.5 py-2 text-xs xl:text-sm whitespace-nowrap"
                 >
                   {link.name}
                 </Link>
@@ -143,6 +144,7 @@ const Navbar = () => {
           <button
             className="text-[#C5C6C7] lg:hidden focus:outline-none relative w-8 h-8"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle navigation menu"
           >
             <motion.div
               className="absolute w-8 h-1 bg-[#66FCF1] rounded-full"
@@ -186,12 +188,12 @@ const Navbar = () => {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 100, damping: 20 }}
-              className="fixed top-0 right-0 h-full w-80 bg-[#1F2833] z-50 shadow-2xl border-l-2 border-[#66FCF1]"
+              className="fixed top-0 right-0 h-full w-80 bg-[#1F2833] z-50 shadow-2xl border-l-2 border-[#66FCF1] overflow-y-auto"
               style={{
                 boxShadow: "0 0 20px #66FCF1, 0 0 40px #45A29E",
               }}
             >
-              <div className="absolute inset-0 overflow-hidden">
+              <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <motion.div
                   initial={{ x: "100%" }}
                   animate={{ x: "-100%" }}
@@ -202,7 +204,7 @@ const Navbar = () => {
                 </motion.div>
               </div>
 
-              <div className="flex flex-col space-y-6 p-8 pt-16 relative z-10">
+              <div className="flex flex-col space-y-5 p-8 pt-16 relative z-10">
                 {navLinks.map((link) => (
                   <motion.div
                     key={link.id}
@@ -229,7 +231,7 @@ const Navbar = () => {
                 ))}
               </div>
 
-              <div className="absolute bottom-4 right-4">
+              <div className="absolute bottom-4 right-4 pointer-events-none">
                 <motion.div
                   className="w-4 h-4 bg-[#66FCF1] rounded-full"
                   style={{
