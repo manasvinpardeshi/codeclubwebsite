@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FaInstagram, FaLinkedin } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const teamHeads = [
   {
@@ -43,6 +43,16 @@ const teamHeads = [
     name: "Astha Pandey",
     position: "Content Head",
     image: "contentHead.jpg",
+    socials: {
+      instagram: "https://instagram.com/",
+      linkedin: "https://linkedin.com/",
+    },
+  },
+  // [EDIT] Added Social Media Head entry
+  {
+    name: "Social Media Head", // TODO: replace with actual name
+    position: "Social Media Head",
+    image: "socialMediaHead.jpg",
     socials: {
       instagram: "https://instagram.com/",
       linkedin: "https://linkedin.com/",
@@ -194,6 +204,46 @@ const contentTeam = [
   },
 ];
 
+// [EDIT] Added Social Media Team members array (4 placeholder members)
+const socialMediaTeam = [
+  {
+    name: "Member Name 1", // TODO: replace with actual Social Media team member
+    position: "Social Media Member",
+    image: "socialMediaMember1.jpg",
+    socials: {
+      instagram: "https://instagram.com/",
+      linkedin: "https://linkedin.com/",
+    },
+  },
+  {
+    name: "Member Name 2", // TODO: replace with actual Social Media team member
+    position: "Social Media Member",
+    image: "socialMediaMember2.jpg",
+    socials: {
+      instagram: "https://instagram.com/",
+      linkedin: "https://linkedin.com/",
+    },
+  },
+  {
+    name: "Member Name 3", // TODO: replace with actual Social Media team member
+    position: "Social Media Member",
+    image: "socialMediaMember3.jpg",
+    socials: {
+      instagram: "https://instagram.com/",
+      linkedin: "https://linkedin.com/",
+    },
+  },
+  {
+    name: "Member Name 4", // TODO: replace with actual Social Media team member
+    position: "Social Media Member",
+    image: "socialMediaMember4.jpg",
+    socials: {
+      instagram: "https://instagram.com/",
+      linkedin: "https://linkedin.com/",
+    },
+  },
+];
+
 const FlipCard = ({ name, position, image, socials }) => {
   return (
     <motion.div
@@ -239,49 +289,21 @@ const FlipCard = ({ name, position, image, socials }) => {
   );
 };
 
-const TeamDropdown = ({ title, members, isActive, onClick }) => {
-  return (
-    <motion.div
-      className="w-full"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5 }}
-    >
-      {/* Button to toggle dropdown */}
-      <div className="text-center">
-        <div
-          className={`p-4 bg-[#0D0D0D] border-2 border-cyan-400 rounded-lg text-cyan-400 font-semibold cursor-pointer hover:brightness-125 ${
-            isActive ? "brightness-125" : ""
-          }`}
-          onClick={onClick}
-        >
-          {title}
-        </div>
-      </div>
-
-      {/* Dropdown content */}
-      {isActive && (
-        <div className="w-full bg-[#1A1A1A] text-white py-6 px-4 shadow-lg z-20 mt-4 rounded-lg">
-          <div className="max-w-screen-xl mx-auto flex flex-wrap justify-center gap-6">
-            {members.map((member, idx) => (
-              <FlipCard
-                key={idx}
-                name={member.name}
-                position={member.position}
-                image={member.image}
-                socials={member.socials}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-    </motion.div>
-  );
-};
+// [EDIT] Replaced vertical TeamDropdown with the horizontal unfolding tabpanel below
 
 const Team = () => {
   const [activeTeam, setActiveTeam] = useState(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  // [EDIT] Centralized team list including Social Media Team
+  const teams = [
+    { title: "Tech Team", members: techTeam },
+    { title: "Graphics Team", members: graphicsTeam },
+    { title: "Content Team", members: contentTeam },
+    { title: "Social Media Team", members: socialMediaTeam },
+  ];
+
+  const selectedTeam = teams.find((t) => t.title === activeTeam) || null;
 
   const handleTeamClick = (team) => {
     setActiveTeam(activeTeam === team ? null : team);
@@ -311,33 +333,74 @@ const Team = () => {
           />
         ))}
       </div>
-      <div className="w-full px-4">
-        <div className="flex flex-col md:flex-row gap-4">
-          <div className="w-full md:w-1/3">
-            <TeamDropdown
-              title="Tech Team"
-              members={techTeam}
-              isActive={activeTeam === "Tech Team"}
-              onClick={() => handleTeamClick("Tech Team")}
-            />
-          </div>
-          <div className="w-full md:w-1/3">
-            <TeamDropdown
-              title="Graphics Team"
-              members={graphicsTeam}
-              isActive={activeTeam === "Graphics Team"}
-              onClick={() => handleTeamClick("Graphics Team")}
-            />
-          </div>
-          <div className="w-full md:w-1/3">
-            <TeamDropdown
-              title="Content Team"
-              members={contentTeam}
-              isActive={activeTeam === "Content Team"}
-              onClick={() => handleTeamClick("Content Team")}
-            />
-          </div>
+
+      {/* [EDIT] Horizontal tab bar + full-width horizontally unfolding member strip */}
+      <div className="w-full max-w-screen-2xl mx-auto px-4">
+        <div
+          role="tablist"
+          aria-label="Team categories"
+          className="grid grid-cols-2 md:grid-cols-4 gap-4"
+        >
+          {teams.map((team) => {
+            const isActive = activeTeam === team.title;
+            return (
+              <button
+                key={team.title}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleTeamClick(team.title)}
+                className={`p-4 bg-[#0D0D0D] border-2 border-cyan-400 rounded-lg text-cyan-400 font-semibold cursor-pointer transition-all duration-300 hover:brightness-125 ${
+                  isActive
+                    ? "bg-cyan-400/15 shadow-[0_0_15px_#22d3ee] brightness-125"
+                    : ""
+                }`}
+              >
+                {team.title}
+              </button>
+            );
+          })}
         </div>
+
+        <AnimatePresence mode="wait">
+          {selectedTeam && (
+            <motion.div
+              key={selectedTeam.title}
+              role="tabpanel"
+              aria-label={selectedTeam.title}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }
+              }
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }
+              }
+              transition={{ duration: prefersReducedMotion ? 0.15 : 0.45, ease: "easeInOut" }}
+              className="w-full bg-[#1A1A1A] text-white py-6 px-4 shadow-lg mt-4 rounded-lg border border-cyan-400/30"
+            >
+              <div className="flex flex-nowrap overflow-x-auto justify-start xl:justify-center gap-6 px-2 pb-2">
+                {selectedTeam.members.map((member, idx) => (
+                  <div key={idx} className="shrink-0">
+                    <FlipCard
+                      name={member.name}
+                      position={member.position}
+                      image={member.image}
+                      socials={member.socials}
+                    />
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   );
