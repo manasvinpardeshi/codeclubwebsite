@@ -1,12 +1,6 @@
 import React, { useState } from "react";
 
-const blogs = [
-  { id: 1, title: "Main Blog", link: "https://medium.com/@yourarticle1" },
-  { id: 2, title: "Blog 2", link: "https://medium.com/@yourarticle2" },
-  { id: 3, title: "Blog 3", link: "https://medium.com/@yourarticle3" },
-  { id: 4, title: "Blog 4", link: "https://medium.com/@yourarticle4" },
-  { id: 5, title: "Blog 5", link: "https://medium.com/@yourarticle5" },
-];
+import blogs from "../data/mediumBlogs";
 
 const Resources = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -87,6 +81,8 @@ const Resources = () => {
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
+      flexDirection: "column",
+      overflow: "hidden",
       fontSize: "18px",
       fontWeight: "bold",
       position: "absolute",
@@ -94,6 +90,23 @@ const Resources = () => {
       transition: "transform 0.5s ease-in-out, opacity 0.5s ease-in-out, box-shadow 0.3s ease-in-out",
       boxShadow: "0 4px 10px rgba(102, 252, 241, 0.3)",
       border: "2px solid transparent",
+    },
+    cardImage: {
+      width: "100%",
+      height: "290px",
+      objectFit: "contain",
+      background: "#0B0C10",
+    },
+    cardTitle: {
+      padding: "12px 15px 4px",
+      textAlign: "center",
+    },
+    cardNote: {
+      padding: "0 15px 12px",
+      fontSize: "13px",
+      fontWeight: "normal",
+      color: "#66FCF1",
+      textAlign: "center",
     },
     resourcesSection: {
       width: "40%",
@@ -145,7 +158,11 @@ const Resources = () => {
                     opacity,
                   }}
                 >
-                  {blog.title}
+                  {blog.image && (
+                    <img src={blog.image} alt={blog.title} style={styles.cardImage} />
+                  )}
+                  <span style={styles.cardTitle}>{blog.title}</span>
+                  <span style={styles.cardNote}>Click to read this blog on Medium →</span>
                 </a>
               );
             })}
