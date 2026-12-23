@@ -24,7 +24,7 @@ const Navbar = () => {
     { id: 2, name: "About Us", to: "about" },
     { id: 3, name: "Meet Our Team", to: "team" },
     { id: 4, name: "Events", to: "events" },
-    { id: 5, name: "Resources", to: "resources" },
+    { id: 5, name: "Medium Blogs", to: "resources" },
     { id: 6, name: "POTW", to: "potw" },
     { id: 7, name: "Contact Us", to: "contact" },
   ];
